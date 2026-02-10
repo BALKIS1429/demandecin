@@ -1,0 +1,107 @@
+<form class="confirm-form" dir="rtl">
+  <div class="form-row">
+    <div class="form-group">
+      <label>الإسم</label>
+      <input type="text" [(ngModel)]="data.firstName" name="firstName" />
+    </div>
+    <div class="form-group">
+      <label>اللقب</label>
+      <input type="text" [(ngModel)]="data.lastName" name="lastName" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>تاريخ الولادة</label>
+      <input type="text" [(ngModel)]="data.birthDate" name="birthDate" />
+    </div>
+    <div class="form-group">
+      <label>الجنس</label>
+      <select [(ngModel)]="data.gender" name="gender">
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>إسم الأب واسم الجد</label>
+      <input type="text" [(ngModel)]="data.fatherName" name="fatherName" />
+    </div>
+    <div class="form-group">
+      <label>إسم ولقب الأم</label>
+      <input type="text" [(ngModel)]="data.motherName" name="motherName" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>المهنة</label>
+      <input type="text" [(ngModel)]="data.job" name="job" />
+    </div>
+    <div class="form-group">
+      <label>رقم الهاتف</label>
+      <input type="text" [(ngModel)]="data.phone" name="phone" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>البريد الإلكتروني</label>
+      <input type="email" [(ngModel)]="data.email" name="email" />
+    </div>
+    <div class="form-group">
+      <label>عنوان السكنى</label>
+      <input type="text" [(ngModel)]="data.address" name="address" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>الولاية</label>
+      <input type="text" [(ngModel)]="data.governorate" name="governorate" />
+    </div>
+    <div class="form-group">
+      <label>الحالة العائلية</label>
+      <select [(ngModel)]="data.maritalStatus" name="maritalStatus">
+        <option value="">اختر</option>
+        <option value="أعزب(ة)">أعزب(ة)</option>
+        <option value="متزوج(ة)">متزوج(ة)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>اسم ولقب الزوج(ة)</label>
+      <input type="text" [(ngModel)]="data.spouseName" name="spouseName" />
+    </div>
+    <div class="form-group">
+      <label>الفصيلة الدموية</label>
+      <input type="text" [(ngModel)]="data.bloodType" name="bloodType" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group full">
+      <label>الهوية القديمة</label>
+      <input type="text" [(ngModel)]="data.oldId" name="oldId" />
+    </div>
+  </div>
+
+  
+  <div class="buttons">
+   
+    <button type="button" class="btn btn-prev" (click)="onPrevious()">
+      <span class="arrow">&#8249;</span>
+      <span>السابق</span>
+    </button>
+
+    
+    <button type="button" class="btn btn-next" (click)="onSubmit()">
+      <span>التالي</span>
+      <span class="arrow">&#8250;</span>
+    </button>
+  </div>
+</form>

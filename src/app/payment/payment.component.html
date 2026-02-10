@@ -1,0 +1,71 @@
+<div class="payment-container" dir="rtl">
+  <h2 class="payment-title">طريقة الخلاص</h2>
+
+ 
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form (ngSubmit)="confirmPayment()" class="payment-form">
+    
+    
+    <div class="payment-method" [class.selected]="paymentType === 'code'">
+      <label class="radio-label">
+        <input 
+          type="radio" 
+          name="type" 
+          value="code" 
+          [(ngModel)]="paymentType" 
+          required>
+        <span class="radio-text">
+          <strong>معلوم الطابع الجبائي المستوجـب</strong> لبطاقة التعريف الوطنية من موقع وزارة المالية
+        </span>
+      </label>
+      
+      <div class="payment-link">
+        <a href="https://www.impots.finances.gov.tn" target="_blank" class="ministry-link">
+          🔗 انقر هنا للدخول إلى موقع وزارة المالية
+        </a>
+      </div>
+
+      
+      <div class="tax-code-input" *ngIf="paymentType === 'code'">
+        <label>رمز الطابع الجبائي الإلكتروني <span class="required">*</span></label>
+        <input 
+          type="text" 
+          placeholder="أدخل رمز الطابع الجبائي الإلكتروني" 
+          [(ngModel)]="taxCode" 
+          name="taxCode" 
+          [required]="paymentType === 'code'" />
+      </div>
+    </div>
+
+   
+    <div class="payment-method" [class.selected]="paymentType === 'recep'">
+      <label class="radio-label">
+        <input 
+          type="radio" 
+          name="type" 
+          value="recep" 
+          [(ngModel)]="paymentType" 
+          required>
+        <span class="radio-text">
+          <strong>وصل خلاص المستوجـب</strong> لبطاقة التعريف الوطنية من القبـاضة
+        </span>
+      </label>
+    </div>
+
+    
+    <div class="buttons">
+      <button type="button" class="btn btn-prev" (click)="onPrevious()">
+        <span class="arrow">&#8249;</span>
+        <span>السابق</span>
+      </button>
+
+      <button type="submit" class="btn btn-confirm">
+        <span>تأكيد الدفع</span>
+        <span class="arrow">✓</span>
+      </button>
+    </div>
+  </form>
+</div>

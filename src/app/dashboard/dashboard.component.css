@@ -1,0 +1,352 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  direction: rtl;
+  background: #f5f5f5;
+}
+
+
+.header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.logos {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.logos img {
+  height: 60px;
+  width: auto;
+}
+
+.exit {
+  background: #e53935;
+  border: none;
+  padding: 10px 25px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.exit:hover {
+  background: #c62828;
+}
+
+
+.titles {
+  text-align: center;
+  flex: 1;
+}
+
+.titles .t1 {
+  color: #00acc1;
+  font-size: 40px;
+  font-weight: 900;
+  margin: 0;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.titles .t2 {
+  color: #00acc1;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+  margin-bottom: 5px;
+  letter-spacing: 0.3px;
+}
+
+.titles .t3 {
+  color: #00acc1;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: 25px 20px;
+  gap: 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.steps a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  padding: 0 20px;
+  position: relative;
+}
+
+.steps a:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  width: 40px;
+  height: 2px;
+  background: #bdbdbd;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.steps a:hover {
+  color: #0277bd;
+}
+
+
+.num {
+  background: #9e9e9e;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.steps a.active {
+  color: #0277bd;
+  font-weight: 600;
+}
+
+.steps a.active .num {
+  background: #0277bd;
+  color: white;
+}
+
+
+.content {
+  flex: 1;
+  padding: 30px;
+  background: #f5f5f5;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #00acc1;
+  color: white;
+  font-size: 14px;
+}
+
+.footer-left {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.footer-left img {
+  height: 40px;
+  width: auto;
+  background: white;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.footer-center {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+}
+
+.footer-right {
+  margin: 0;
+  font-weight: 500;
+}
+
+
+@media (max-width: 1024px) {
+  .steps {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .steps a:not(:last-child)::after {
+    display: none;
+  }
+  
+  .titles .t1 {
+    font-size: 32px;
+  }
+
+  .titles .t2 {
+    font-size: 24px;
+  }
+
+  .titles .t3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .titles .t1 {
+    font-size: 26px;
+  }
+
+  .titles .t2 {
+    font-size: 20px;
+  }
+
+  .titles .t3 {
+    font-size: 16px;
+  }
+
+  .logos img {
+    height: 40px;
+  }
+
+  .step-text {
+    font-size: 12px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .footer-center {
+    order: 2;
+  }
+
+  .footer-right {
+    order: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 10px;
+  }
+
+  .titles .t1 {
+    font-size: 22px;
+  }
+
+  .titles .t2 {
+    font-size: 18px;
+  }
+
+  .titles .t3 {
+    font-size: 14px;
+  }
+
+  .logos img {
+    height: 35px;
+  }
+
+  .exit {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+
+  .steps {
+    padding: 15px 10px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .footer {
+    padding: 10px;
+  }
+
+  .footer-left img {
+    height: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 8px;
+  }
+
+  .titles .t1 {
+    font-size: 20px;
+  }
+
+  .titles .t2 {
+    font-size: 16px;
+  }
+
+  .titles .t3 {
+    font-size: 12px;
+  }
+
+  .logos img {
+    height: 30px;
+  }
+
+  .exit {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .steps {
+    padding: 10px 5px;
+  }
+
+  .step-text {
+    font-size: 10px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .footer {
+    padding: 8px;
+  }
+
+  .footer-left img {
+    height: 25px;
+  }
+}

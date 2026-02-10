@@ -1,0 +1,76 @@
+<div class="dashboard">
+  
+  <header class="header">
+    <div class="logos">
+      <img src="assets/RR.JPG" alt="RR">
+      <img src="assets/CH.JPG" alt="CH">
+      <img src="assets/MM.JPG" alt="MM">
+      <img src="assets/GG.JPG" alt="GG">
+    </div>
+
+    
+    <section class="titles">
+      <h1 class="t1">طلب الحصول على بطاقة التعريف الوطنية</h1><hr>
+      <h2 class="t2">للتلاميذ المرسمين بالمعاهد العمومية</h2>
+      <h3 class="t3">للمرة الأولى</h3>
+    </section>
+
+    
+    <div class="user-info" *ngIf="currentUser">
+      <small>مرحبا {{ currentUser.firstName }} {{ currentUser.lastName }}</small>
+    </div>
+
+    <button class="exit" (click)="logout()">
+      خروج
+    </button>
+  </header>
+
+  
+  <nav class="steps">
+    <a
+      routerLink="/dashboard/conditions"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span class="num">1</span>
+      📄 الشروط العامة
+    </a>
+    <a
+      routerLink="/dashboard/student"
+      routerLinkActive="active">
+      <span class="num">2</span>
+      ℹ️ المعلومات الشخصية للتلميذ
+    </a>
+    <a
+      routerLink="/dashboard/confirm"
+      routerLinkActive="active">
+      <span class="num">3</span>
+      ✅ تأكيد المعلومات المدرجة
+    </a>
+    <a
+      routerLink="/dashboard/payment"
+      routerLinkActive="active">
+      <span class="num">4</span>
+      💳 طريقة الخلاص
+    </a>
+  </nav>
+
+  
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+ 
+  <footer class="footer">
+    <p class="right">
+      © CNI 2025 جميع الحقوق محفوظة
+    </p>
+  <p class="center">
+      cineleve.reclamations&#64;mi.gov.tn
+    </p>
+    <div class="left logos">
+      <img src="assets/CNTE.JPG" alt="CNTE">
+      <img src="assets/IDARA.JPG" alt="IDARA">
+      <img src="assets/CNI.JPG" alt="CNI">
+    </div>
+  </footer>
+</div>

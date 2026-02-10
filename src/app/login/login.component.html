@@ -1,0 +1,82 @@
+<div class="header-wrapper">
+  <h1>
+    طلب الحصول على بطاقة التعريف الوطنية للتلاميذ المرسمين بالمعاهد العمومية
+  </h1>
+  <div class="logos">
+    <img src="assets/CNTE.JPG" alt="CNTE">
+    <img src="assets/GG.JPG" alt="GG">
+    <img src="assets/IDARA.JPG" alt="IDARA">
+    <img src="assets/CNI.JPG" alt="CNI">
+    <img src="assets/RR.JPG" alt="RR">
+    <img src="assets/MM.JPG" alt="MM">
+    <img src="assets/CH.JPG" alt="CH">
+  </div>
+</div>
+
+<div class="page"
+     [ngStyle]="{
+       'background-image': backgroundImage,
+       'background-size': 'cover',
+       'background-position': 'center',
+       'background-attachment': 'fixed'
+     }">
+  <div class="card">
+    <h2 class="card-title">تسجيل الدخول</h2>
+    
+   
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="field">
+      <label>معرف التلميذ</label>
+      <input 
+        type="text" 
+        [(ngModel)]="studentId"
+        [disabled]="loading"
+        placeholder="مثال: 123456">
+    </div>
+
+    <div class="field">
+      <label>كلمة العبور</label>
+      <input 
+        type="password" 
+        [(ngModel)]="password"
+        [disabled]="loading"
+        (keyup.enter)="login()">
+    </div>
+
+    <div class="captcha-box">
+      <div class="captcha">{{ captcha }}</div>
+      <button 
+        type="button" 
+        class="refresh"
+        (click)="generateCaptcha()"
+        [disabled]="loading">↻</button>
+    </div>
+
+    <input
+      class="captcha-input"
+      type="text"
+      [(ngModel)]="captchaInput"
+      [disabled]="loading"
+      placeholder="إدخال الرمز المعروض أعلاه"
+      (keyup.enter)="login()">
+
+    <a href="#" class="help-link">
+      كيف يمكن الحصول على كلمة العبور ؟
+    </a>
+
+    <button
+      type="button"
+      class="login-btn"
+      (click)="login()"
+      [disabled]="loading">
+      <span *ngIf="!loading">الدخول</span>
+      <span *ngIf="loading">جاري التحميل...</span>
+    </button>
+
+    
+  
+  </div>
+</div>

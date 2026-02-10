@@ -1,0 +1,119 @@
+<div class="student-form-container" dir="rtl">
+  <h2 class="form-title">المعلومات الشخصية للتلميذ</h2>
+
+  
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form class="student-form">
+
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>رقم الهاتف <span class="required">*</span></label>
+        <input type="tel" [(ngModel)]="data.phone" name="phone" placeholder="رقم الهاتف" maxlength="8" />
+      </div>
+
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" [(ngModel)]="data.email" name="email" placeholder="البريد الإلكتروني" />
+      </div>
+    </div>
+
+   
+    <div class="form-row">
+      <div class="form-group full">
+        <label>عنوان السكنى <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="data.address" name="address" placeholder="عنوان السكنى" />
+      </div>
+    </div>
+
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>الولاية <span class="required">*</span></label>
+        <select [(ngModel)]="data.governorate" name="governorate">
+          <option value="">اختر</option>
+          <option>تونس</option>
+          <option>أريانة</option>
+          <option>بن عروس</option>
+          <option>منوبة</option>
+          <option>نابل</option>
+          <option>زغوان</option>
+          <option>بنزرت</option>
+          <option>باجة</option>
+          <option>جندوبة</option>
+          <option>الكاف</option>
+          <option>سليانة</option>
+          <option>سوسة</option>
+          <option>المنستير</option>
+          <option>المهدية</option>
+          <option>صفاقس</option>
+          <option>القيروان</option>
+          <option>القصرين</option>
+          <option>سيدي بوزيد</option>
+          <option>قابس</option>
+          <option>مدنين</option>
+          <option>تطاوين</option>
+          <option>قفصة</option>
+          <option>توزر</option>
+          <option>قبلي</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>الحالة العائلية</label>
+        <select [(ngModel)]="data.maritalStatus" name="maritalStatus">
+          <option value="">اختر</option>
+          <option value="أعزب(ة)">أعزب(ة)</option>
+          <option value="متزوج(ة)">متزوج(ة)</option>
+        </select>
+      </div>
+    </div>
+
+    
+    <div class="form-row">
+      <div class="form-group full">
+        <label>الهوية القديمة</label>
+        <input type="text" [(ngModel)]="data.oldId" name="oldId" placeholder="رقم الهوية القديمة" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>الفصيلة الدموية</label>
+        <select [(ngModel)]="data.bloodType" name="bloodType">
+          <option value="">اختر</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="justify-content: flex-end;">
+        <label style="margin-bottom: 12px;">متبرع</label>
+        <input type="checkbox" [(ngModel)]="data.isDonor" name="isDonor" style="width:20px; height:20px;">
+      </div>
+    </div>
+
+    
+    <div class="buttons">
+      <button type="button" class="btn btn-prev" (click)="onPrevious()">
+        <span class="arrow">&#8249;</span>
+        <span>السابق</span>
+      </button>
+
+      <button type="button" class="btn btn-next" (click)="onNext()">
+        <span>التالي</span>
+        <span class="arrow">&#8250;</span>
+      </button>
+    </div>
+
+  </form>
+</div>
